@@ -4,12 +4,9 @@ This module defines TypedDict structures for the graph state,
 providing better type safety and IDE support.
 """
 
-from typing import Any
+from typing import Any, NotRequired, TypedDict
 
 from langchain_core.messages import AnyMessage
-
-# typing.NotRequired only exists on Python 3.11+; the project supports 3.10
-from typing_extensions import NotRequired, TypedDict
 
 from .instrumentation import ExecutionTrace
 

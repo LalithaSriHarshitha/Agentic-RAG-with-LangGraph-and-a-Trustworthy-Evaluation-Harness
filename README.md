@@ -20,6 +20,10 @@ All advanced features are **enabled by default** for optimal performance:
 
 ## Installation
 
+Requires **Python 3.11 or newer**. Python 3.10 reached end-of-life in October 2026, and the
+latest releases of several dependencies (which carry security fixes) no longer support it; on 3.10
+`pip` resolves older versions with known vulnerabilities, so it is not supported.
+
 ```bash
 pip install -e .
 ```
