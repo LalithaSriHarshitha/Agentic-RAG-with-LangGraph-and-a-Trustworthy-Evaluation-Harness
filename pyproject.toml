@@ -1,0 +1,137 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-agent"
+version = "0.1.0"
+description = "An agentic RAG agent using LangGraph"
+requires-python = ">=3.10"
+keywords = ["rag", "retrieval-augmented-generation", "langgraph", "langchain", "agents", "llm", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-community>=0.3.0",
+    "langchain-text-splitters>=0.3.0",
+    "beautifulsoup4>=4.12.0",
+    "tiktoken>=0.7.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "click>=8.1.0",  # For CLI
+    "rank-bm25>=0.2.2",  # For BM25 retrieval in hybrid search
+    "sentence-transformers>=2.2.0",  # For cross-encoder reranking
+    "scikit-learn>=1.3.0",  # For TF-IDF fallback reranking
+    "networkx>=3.0",  # For knowledge graph representation
+    "spacy>=3.7.0",  # For entity extraction (optional, for KG)
+    "lancedb>=0.4.0",
+    "pymupdf>=1.24.0",
+    "langchain-ollama>=0.2.0",  # Ollama LLM/embeddings provider
+    "langchain-google-genai>=2.0.0",  # Google Gemini LLM/embeddings provider
+    "streamlit>=1.30.0",  # Web UI
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "black>=24.1.0",
+    "isort>=5.13.0",
+    "ruff>=0.1.8",
+    "pre-commit>=3.5.0",
+    "pip-audit>=2.7.0",  # dependency vulnerability audit (run in CI)
+    "pandas>=2.0.0",  # Used for evaluation framework and tests
+]
+evaluation = [
+    "ragas>=0.4.1",
+    "datasets>=2.14.0",
+    "pandas>=2.0.0",  # Used for evaluation framework (RAGAS results processing)
+    "numpy>=1.24.0",
+    "langsmith>=0.1.0",
+    "instructor>=1.13.0",  # Override transitive dependency to fix google.generativeai deprecation warning
+]
+
+[project.scripts]
+rag-agent = "rag_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+asyncio_mode = "auto"
+markers = [
+    "unit: Fast unit tests (< 1s each)",
+    "integration: Integration tests",
+    "slow: Slow tests (> 5s)",
+    "evaluation: Evaluation framework tests",
+]
+filterwarnings = [
+    # Suppress FutureWarning from instructor package's deprecated google.generativeai import
+    # Note: We're using instructor>=1.13.0 (latest), but the package still has this deprecated import
+    # This will be fixed upstream when instructor migrates to google.genai
+    "ignore::FutureWarning:instructor.providers.gemini.client",
+    "ignore::FutureWarning:instructor.providers.gemini",
+    "ignore:All support for the `google.generativeai` package has ended:FutureWarning",
+    "ignore:.*google.generativeai.*:FutureWarning",
+    "ignore:.*google.genai.*:FutureWarning",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+line_length = 100
+known_first_party = ["rag_agent"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.coverage.run]
+source = ["src/rag_agent"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__pycache__/*",
+    "*/retrieval/*",  # Retrieval components may have lower coverage
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "@abstractmethod",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+precision = 2
+show_missing = true
+skip_covered = false
+
+[tool.coverage.html]
+directory = "htmlcov"

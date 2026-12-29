@@ -1,0 +1,91 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Environment
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Evaluation results
+evaluation_results/
+performance_eval_*.json
+*_eval_*.json
+
+# Logs and temporary files
+*.log
+nohup.out
+*.pid
+
+# JSON result files
+results.json
+optimized_retrieval_test.json
+retrieval_analysis.json
+
+# Coverage reports
+coverage.json
+htmlcov/
+
+# Debug and investigation files
+*_ANALYSIS.md
+*_DEBUG.md
+*_INVESTIGATION.md
+*_FIXES.md
+*_FINDINGS.md
+*_ROOT_CAUSE.md
+*_analysis.md
+*_summary.md
+evaluation_analysis*.md
+evaluation_results_*.md
+FIXES_*.md
+SINGLE_*.md
+VALIDATION_*.md
+troubleshoot_*.log
+troubleshoot_*.json
+test_*.log
+test_*.md
+COVERAGE_REPORT.md
+
+# Debug scripts (one-off investigation scripts)
+scripts/debug_*.py
+scripts/investigate_*.py
+scripts/test_context_*.py
+scripts/test_hybrid_retrieval_context_*.py
+scripts/test_retrieval_pool_*.py
+scripts/troubleshoot_*.py
+
+# Test environment files
+.env.test
+
+# OS
+.DS_Store
+Thumbs.db
+.env.test
+
+# Claude Code local settings
+.claude/settings.local.json
+src/rag_agent/ui/indexes/
+
+# Editor tooling
+.cursor/

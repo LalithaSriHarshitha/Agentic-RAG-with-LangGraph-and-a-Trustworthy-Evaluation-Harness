@@ -1,0 +1,39 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: debug-statements
+
+  # Formatting hooks - auto-fix but don't block commits
+  # Using ruff-format instead of black for consistency and speed
+  # ruff-format is compatible with black's style
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
+    hooks:
+      - id: ruff
+        args: [--fix]  # Auto-fix but don't fail on fix
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: pytest-fast
+        name: pytest-fast
+        entry: bash -c 'pytest -m "unit and not slow" -v --tb=short --maxfail=5'
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+      - id: pytest-evaluation-smoke
+        name: pytest-evaluation-smoke
+        entry: bash -c 'pytest tests/integration/test_evaluation_smoke.py -v --tb=short'
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
